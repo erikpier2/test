@@ -96,81 +96,46 @@
     }
 
     /* =========================================================
-        TITRES & EN-TÊTE RESPONSIVE
+        EN-TÊTE : TITRE + 3 ICÔNES EN LIGNE À DROITE (OU CENTRÉ SOUS LE TITRE)
     ========================================================= */
-    h1, p {
-        background: var(--bg-fond);
-        margin: 0 0 6px 0;
-        font-size: 1.5rem;
-        color: var(--texte1);
-    }
-
-    h2 {
-        margin: 0 0 12px 0;
-        font-size: 1.1rem;
-        color: var(--texte2);
-    }
-
-    /* --- MODE MOBILE (Par défaut) : Vertical & Centré --- */
     .header-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center; /* Centre l'ensemble sur mobile */
-        gap: 12px;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center;
+        align-items: flex-end;      /* Aligne la ligne des 3 icônes avec "en cours et à venir" */
+        gap: 15px 30px;
         padding: 8px;
     }
 
-    /* Bloc gauche : Icône à gauche des 2 lignes de titre */
     .header-left {
-        display: flex;
-        align-items: center; /* Centre l'icône verticalement face aux 2 lignes */
+        display: flex !important;
+        align-items: center;
         gap: 15px;
+        margin-right: auto;         /* Pousse les 3 icônes à droite tant qu'il y a de la place */
     }
 
-    .titles-block h1,
-    .titles-block h2 {
-        margin: 0;
-    }
-
-    .titles-block h1 {
-        margin-bottom: 4px;
-    }
-
-    /* Les 3 liens en colonne, centrés sous le titre */
-    .header-links {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .header-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--lien1); /* Utilise votre variable de couleur de lien */
-        text-decoration: none;
-    }
-
-    .header-links a:hover {
-        color: var(--lien);
-    }
-
-    /* --- MODE HORIZONTAL (Si la place le permet, ex: >= 850px) --- */
-    @media (min-width: 850px) {
-        .header-container {
-            flex-direction: row;
-            justify-content: space-between; /* Pousse les 3 liens à droite */
-            align-items: flex-end;          /* Aligne les 3 liens avec la ligne 2 (h2) */
-        }
-
-        .header-links {
-            flex-direction: row; /* Passe les 3 liens côte à côte */
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 18px;
+    @media (max-width: 600px) {
+        .header-left {
+            margin-right: 0;        /* Permet le centrage parfait quand les icônes passent dessous */
         }
     }
+
+    /* Force les 3 icônes à rester côte à côte en ligne horizontale */
+    .header-icons {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 15px !important;
+    }
+
+    /* Supprime d'éventuelles marges ou retours à la ligne sur chaque icône */
+    .header-icons > * {
+        display: inline-flex !important;
+        margin: 0 !important;
+    }
+
 
     /* =========================================================
         CONTENEUR DU TABLEAU
@@ -893,6 +858,7 @@
 <body>
     <div id="body">
     <div class="header-container">
+        <div class="header-left">
     <!-- Gauche : Icône + Titre sur 2 lignes -->
     <div class="header-left">
         <svg class="icone-principale" alt="Logo YCÔNE" width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">        
@@ -910,10 +876,11 @@
             <h1>Agenda YCÔNE 2026 &amp; 2027</h1>
             <h2>en cours et à venir</h2>
         </div>
+        </div>
     </div>
 
     <!-- Droite (ou dessous sur mobile) : Vos 3 liens avec leurs SVG -->
-    <div class="header-links">
+    <div class="header-icons">>
             <a href="https://perrin.alwaysdata.net/co-live/index.html"            
             target="_blank" title="OrientLive" alt="OrientLive">
             <svg  class="svg-encadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="26" height="26" role="img" aria-hidden="true">
