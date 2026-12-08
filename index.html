@@ -513,7 +513,7 @@
     .lien-svg:hover svg {
         transform: scale(1.25);
     }
-
+    
     .lien-image {
         overflow: hidden;
     }
@@ -529,7 +529,9 @@
 
     .bouton {
         display: inline-block;
-        padding: 6px 15px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
         background-color: #16a34a;   /*#0066cc est un bleu vif */
         color: rgb(244, 240, 24);
         text-decoration: none;
@@ -896,7 +898,10 @@
     </div>
 
     <!-- Droite (ou dessous sur mobile) : Vos 3 liens avec leurs SVG -->
-    <div class="header-icons">>
+    <div class="header-icons">
+            <a class="bouton" id="lienAgenda" href="#" target="_blank" rel="noopener"
+            title="Consulter l'agenda FFCO"> Agenda FFCO
+            </a>&#8195;        
             <a href="https://perrin.alwaysdata.net/co-live/index.html"            
             target="_blank" title="OrientLive" alt="OrientLive">
             <svg  class="svg-encadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="26" height="26" role="img" aria-hidden="true">
@@ -1214,17 +1219,17 @@
 
 
 <p style=" color :#e0dada ">Tableau des horaires et résultats mis à jour le 18/09/2026 08:27</p>
-<!-- Fenêtre Pop-up d'information -->
+<!-- Fenêtre Pop-up d'information 
 <div id="info-popup" class="popup-overlay">
     <div class="popup-box">
         <h3 id="popup-title">Informations</h3>
-        <p id="popup-text">Voici les détails explicatifs concernant ce groupe de colonnes.</p>
+        <p id="popup-text">Voici les détails explicatifs concernant ce groupe de colonnes.</p>-->
         
-        <!-- Bouton de lien cliquable optionnel -->
-        <a id="popup-link" href="#" target="_blank" class="popup-btn btn-link" style="display:none;">En savoir plus</a>
+        <!-- Bouton de lien cliquable optionnel 
+        <a id="popup-link" href="#" target="_blank" class="popup-btn btn-link" style="display:none;">En savoir plus</a>-->
         
-        <!-- Bouton pour fermer -->
-        <div class="popup-btn btn-close" onclick="closePopup()">Fermer</div>
+        <!-- Bouton pour fermer 
+        <div class="popup-btn btn-close" onclick="closePopup()">Fermer</div>-->
         </div>
     </div>
 </div>
