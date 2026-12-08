@@ -96,16 +96,13 @@
     }
 
     /* =========================================================
-        TITRES
+        TITRES & EN-TÊTE RESPONSIVE
     ========================================================= */
-    h1,p {
-        background: var(--bg-fond); /* Fond pour éviter la transparence */
-        position: sticky;
-        flex-shrink: 0; /* Empêche les titres de se réduire si la fenêtre est petite */
+    h1, p {
+        background: var(--bg-fond);
         margin: 0 0 6px 0;
         font-size: 1.5rem;
         color: var(--texte1);
-        z-index: 10;
     }
 
     h2 {
@@ -114,23 +111,65 @@
         color: var(--texte2);
     }
 
-    /* Alignement horizontal de l'icône et des titres */
+    /* --- MODE MOBILE (Par défaut) : Vertical & Centré --- */
     .header-container {
         display: flex;
-        align-items: center; /* Aligne verticalement l'icône et le texte au centre */
-        gap: 15px;           /* Crée un espace de 15px entre l'icône et les titres */
-        padding: 8px;       /* Optionnel : ajoute un peu d'espace autour du bloc */
+        flex-direction: column;
+        align-items: center; /* Centre l'ensemble sur mobile */
+        gap: 12px;
+        padding: 8px;
     }
 
-    /* Optionnel : Remise à zéro des marges des titres pour éviter les décalages */
-    .titles-block h1, 
+    /* Bloc gauche : Icône à gauche des 2 lignes de titre */
+    .header-left {
+        display: flex;
+        align-items: center; /* Centre l'icône verticalement face aux 2 lignes */
+        gap: 15px;
+    }
+
+    .titles-block h1,
     .titles-block h2 {
         margin: 0;
     }
 
-    /* Optionnel : Un petit espace sous le H1 si vous le souhaitez */
     .titles-block h1 {
         margin-bottom: 4px;
+    }
+
+    /* Les 3 liens en colonne, centrés sous le titre */
+    .header-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .header-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--lien1); /* Utilise votre variable de couleur de lien */
+        text-decoration: none;
+    }
+
+    .header-links a:hover {
+        color: var(--lien);
+    }
+
+    /* --- MODE HORIZONTAL (Si la place le permet, ex: >= 850px) --- */
+    @media (min-width: 850px) {
+        .header-container {
+            flex-direction: row;
+            justify-content: space-between; /* Pousse les 3 liens à droite */
+            align-items: flex-end;          /* Aligne les 3 liens avec la ligne 2 (h2) */
+        }
+
+        .header-links {
+            flex-direction: row; /* Passe les 3 liens côte à côte */
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 18px;
+        }
     }
 
     /* =========================================================
@@ -853,16 +892,9 @@
 </head>
 <body>
     <div id="body">
-    <!--
-    revoir <header class="entete-ycone">
-    revoir svg class="mon-icone" remplacé par svg class="icone-principale" pour que l'icône s'adapte à la hauteur des 2 lignes de texte    
-    -->
-
-    <header class="entete-ycone">
-    <!-- Bloc gauche : Icône + Titre et sous-titre -->
-    <div class="bloc-titre">
-        <!-- Votre icône SVG 
-        <svg class="mon-icone" width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">-->
+    <div class="header-container">
+    <!-- Gauche : Icône + Titre sur 2 lignes -->
+    <div class="header-left">
         <svg class="icone-principale" alt="Logo YCÔNE" width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">        
             <!-- vector-effect ajouté pour garder des bordures proportionnelles -->
             <rect x="10" y="10" width="180" height="180" fill="#f3f1e9" stroke="#453cf4" stroke-width="2" />
@@ -872,16 +904,16 @@
             <text x="66" y="65" font-family="'Helvetica Neue', 'Helvetica Neue', Arial, sans-serif" font-weight="1000" font-size="25" letter-spacing="0">ƳᑕÔᑎᗴ</text>      
             <text x="98" y="90" font-family="'Helvetica Neue', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="-1">Sens</text>
             </g> 
-        </svg>
-
-        <div class="textes-titre">
-            <h1 class="titre-principal">Agenda YCÔNE 2026 <span style="font-size: 0.75em;">&</span> 2027</h1>
-            <p class="sous-titre">en cours et à venir</p>
+        </svg>        
+        
+        <div class="titles-block">
+            <h1>Agenda YCÔNE 2026 &amp; 2027</h1>
+            <h2>en cours et à venir</h2>
         </div>
-    </div>&nbsp
+    </div>
 
-        <!-- Bloc droit : Les 3 images SVG cliquables alignées sur la 2e ligne -->
-        <div class="bloc-svg">
+    <!-- Droite (ou dessous sur mobile) : Vos 3 liens avec leurs SVG -->
+    <div class="header-links">
             <a href="https://perrin.alwaysdata.net/co-live/index.html"            
             target="_blank" title="OrientLive" alt="OrientLive">
             <svg  class="svg-encadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="26" height="26" role="img" aria-hidden="true">
@@ -914,12 +946,10 @@
                 <path d="M31 1 v26 a4 4 0 0 1 -4 4 H1 Z" fill="orange"></path>
                 <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="rgba(0,0,0,0.15)" 
                 stroke-width="1"></rect></svg>
-            </a>    
-        <!--  <a href="#lien3"><img src="image3.svg" alt="SVG 3"></a>-->
+            </a> 
+    </div>
+</div> 
 
-        </div>
-    </header>   
-    
     <!-- Les 3 liens au-dessus du tableau -->
     <nav class="liens-navigation">
         <h2>Lien : <a class="lien" href="https://erikpier2.github.io/ycone_2026/"
