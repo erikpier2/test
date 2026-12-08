@@ -98,6 +98,22 @@
     /* =========================================================
         EN-TÊTE : TITRE + 3 ICÔNES EN LIGNE À DROITE (OU CENTRÉ SOUS LE TITRE)
     ========================================================= */
+    h1 {
+        background: var(--bg-fond); /* Fond pour éviter la transparence */
+        position: sticky;
+        flex-shrink: 0; /* Empêche les titres de se réduire si la fenêtre est petite */
+        margin: 0 0 6px 0;
+        font-size: 1.5rem;
+        color: var(--texte1);
+        z-index: 10;
+    }
+
+    h2 {
+        margin: 0 0 12px 0;
+        font-size: 1.1rem;
+        color: var(--texte2);
+    }
+
     .header-container {
         display: flex !important;
         flex-wrap: wrap !important;
