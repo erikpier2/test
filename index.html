@@ -777,7 +777,7 @@
     .bloc-svg {
         display: flex;
         gap: 12px;
-        align-items: stretch;
+        align-items: center;
     }
 
     .bloc-svg svg {
@@ -838,8 +838,9 @@
     }
 
     .bloc-svg {
-       /* align-self: flex-end;  Garde les SVG décalés à droite sous le titre */
-        justify-content: flex-evenly; /* Distribue les SVG de manière égale sur la largeur disponible */
+        align-self: flex-end; /* Garde les SVG décalés à droite sous le titre */
+        justify-content: space-between;
+        align-items: center; /* Distribue les SVG de manière égale sur la largeur disponible */
     }
 
     .liens-navigation {
